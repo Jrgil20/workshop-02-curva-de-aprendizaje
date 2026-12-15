@@ -1,0 +1,535 @@
+{
+  "experiment": "EXP-02",
+  "schema_version": "exp02.split_manifest.v1",
+  "generated_at_utc": "2026-12-15T14:55:25.041397+00:00",
+  "config": {
+    "seed": 42,
+    "near_dup_threshold": 0.85,
+    "minhash_num_perm": 256,
+    "minhash_shingle_size": 5,
+    "split_sizes": {
+      "val_set": 400,
+      "d25": 400,
+      "d50": 800,
+      "d100": 1600,
+      "train_probe": 200,
+      "sanity_64": 64,
+      "canary_set": 40
+    }
+  },
+  "provenance": {
+    "source": "synthetic_exp02_v1 (generated locally by src/00_generate_corpus.py, Python stdlib, seed 42)",
+    "external_text": "none",
+    "license": "CC0-1.0 (public domain dedication)",
+    "task": "Spanish structured JSON incident triage (8 categories, 4 severities, 16 components, 16 tags)",
+    "canary": "40 fixed prompts (15 reasoning, 15 instruction-following, 10 common-sense/negation) with deterministic scoring rubrics",
+    "near_duplicate_method": "200 near duplicates with single-token ticket-id perturbation, Jaccard >= 0.85 on 5-word shingles; 400 exact duplicates of prompt+output"
+  },
+  "raw": {
+    "path": "data/raw/corpus.jsonl",
+    "rows": 2600,
+    "sha256": "225dd7c8c1ed1a7358c6213fed993b65e51205a21fcc7ee7af59ab393512b2c5",
+    "min_rows_required": 2400
+  },
+  "canary": {
+    "path": "data/raw/canary_set.jsonl",
+    "rows": 40,
+    "sha256": "8da886fcbb95d8b062b1a6e0c58ad2c27f0e23a71025c4220624504c09b89db3",
+    "by_category": {
+      "razonamiento": 15,
+      "seguimiento_instrucciones": 15,
+      "sentido_comun_negacion": 10
+    }
+  },
+  "dedup": {
+    "exact_duplicate_dropped": 400,
+    "near_duplicate_dropped": 200,
+    "total_dropped": 600,
+    "deduped_rows": 2000,
+    "exact_hash": "SHA-256 over NFKC-lowercased whitespace-normalized prompt + newline + output",
+    "near_hash": "datasketch MinHashLSH on 5-word shingles, threshold 0.85, num_perm=256, seed=42",
+    "near_duplicate_examples": [
+      {
+        "id": "exp02-near0001",
+        "duplicate_of": "exp02-u1692",
+        "jaccard": 0.906542
+      },
+      {
+        "id": "exp02-near0002",
+        "duplicate_of": "exp02-u1392",
+        "jaccard": 0.912281
+      },
+      {
+        "id": "exp02-near0003",
+        "duplicate_of": "exp02-u1611",
+        "jaccard": 0.906542
+      },
+      {
+        "id": "exp02-near0004",
+        "duplicate_of": "exp02-u0107",
+        "jaccard": 0.911504
+      },
+      {
+        "id": "exp02-near0005",
+        "duplicate_of": "exp02-u0885",
+        "jaccard": 0.916667
+      },
+      {
+        "id": "exp02-near0006",
+        "duplicate_of": "exp02-u0083",
+        "jaccard": 0.90566
+      },
+      {
+        "id": "exp02-near0007",
+        "duplicate_of": "exp02-u1034",
+        "jaccard": 0.909091
+      },
+      {
+        "id": "exp02-near0008",
+        "duplicate_of": "exp02-u1414",
+        "jaccard": 0.918699
+      },
+      {
+        "id": "exp02-near0009",
+        "duplicate_of": "exp02-u1033",
+        "jaccard": 0.915254
+      },
+      {
+        "id": "exp02-near0010",
+        "duplicate_of": "exp02-u0119",
+        "jaccard": 0.915966
+      }
+    ],
+    "exact_duplicate_examples": [
+      {
+        "id": "exp02-dup0001",
+        "duplicate_of": "exp02-u0007"
+      },
+      {
+        "id": "exp02-dup0002",
+        "duplicate_of": "exp02-u1791"
+      },
+      {
+        "id": "exp02-dup0003",
+        "duplicate_of": "exp02-u0300"
+      },
+      {
+        "id": "exp02-dup0004",
+        "duplicate_of": "exp02-u0667"
+      },
+      {
+        "id": "exp02-dup0005",
+        "duplicate_of": "exp02-u1784"
+      },
+      {
+        "id": "exp02-dup0006",
+        "duplicate_of": "exp02-u1104"
+      },
+      {
+        "id": "exp02-dup0007",
+        "duplicate_of": "exp02-u0749"
+      },
+      {
+        "id": "exp02-dup0008",
+        "duplicate_of": "exp02-u0291"
+      },
+      {
+        "id": "exp02-dup0009",
+        "duplicate_of": "exp02-u1826"
+      },
+      {
+        "id": "exp02-dup0010",
+        "duplicate_of": "exp02-u1218"
+      }
+    ]
+  },
+  "label_noise": {
+    "definition": "Controlled label corruption baked into raw synthetic corpus (categoria/severidad/componente/etiquetas/escalamiento), selected 25 rows per category (200/2000 = 10.0% of deduplicated corpus). val_set and sanity_64 are drawn exclusively from clean rows.",
+    "raw": {
+      "rows": 2600,
+      "noisy_rows": 251,
+      "noise_fraction": 0.09653846153846155
+    },
+    "deduped": {
+      "rows": 2000,
+      "noisy_rows": 200,
+      "noise_fraction": 0.1
+    },
+    "per_split": {
+      "val_set": {
+        "rows": 400,
+        "noisy_rows": 0,
+        "noise_fraction": 0.0
+      },
+      "d25": {
+        "rows": 400,
+        "noisy_rows": 51,
+        "noise_fraction": 0.1275
+      },
+      "d50": {
+        "rows": 800,
+        "noisy_rows": 104,
+        "noise_fraction": 0.13
+      },
+      "d100": {
+        "rows": 1600,
+        "noisy_rows": 200,
+        "noise_fraction": 0.125
+      },
+      "train_probe": {
+        "rows": 200,
+        "noisy_rows": 28,
+        "noise_fraction": 0.14
+      },
+      "sanity_64": {
+        "rows": 64,
+        "noisy_rows": 0,
+        "noise_fraction": 0.0
+      }
+    }
+  },
+  "splits": {
+    "val_set": {
+      "path": "data/splits/val_set.jsonl",
+      "rows": 400,
+      "sha256": "6ebe2c668fff642e2a3447f8edaec4fbd1b81712176ce3f3a358596578bbaf57"
+    },
+    "d25": {
+      "path": "data/splits/d25.jsonl",
+      "rows": 400,
+      "sha256": "21536d6d102394a2465f9d4e2e06c8ec8e7608859c7540e07b77b49ff8f0cd93"
+    },
+    "d50": {
+      "path": "data/splits/d50.jsonl",
+      "rows": 800,
+      "sha256": "5f813a8b0a8ab9c7ed7566e3b311ddfa064e5dea2d5b9140cd244abac4ccb218"
+    },
+    "d100": {
+      "path": "data/splits/d100.jsonl",
+      "rows": 1600,
+      "sha256": "714979a01f6e9358f187a07d1213763a1522876012b0947aec0e53dc0ea0fe2c"
+    },
+    "train_probe": {
+      "path": "data/splits/train_probe.jsonl",
+      "rows": 200,
+      "sha256": "5f23171856e5b48cbb2fc558e81ebd547d618b0b7808f6b361837e0d4d338777"
+    },
+    "sanity_64": {
+      "path": "data/splits/sanity_64.jsonl",
+      "rows": 64,
+      "sha256": "f11e7984951cc1d23d55c581d7e3cf32f0c3bc2da91fe314f342443226f41cb1"
+    }
+  },
+  "assertions": {
+    "split_sizes": {
+      "passed": true,
+      "detail": "val=400, d25=400, d50=800, d100=1600, train_probe=200, sanity_64=64"
+    },
+    "strict_nested_d25_d50_d100": {
+      "passed": true,
+      "detail": "d25<d50=True, d50<d100=True, |d25|=400, |d50|=800, |d100|=1600"
+    },
+    "val_d100_zero_id_intersection": {
+      "passed": true,
+      "detail": "|val ∩ d100| = 0"
+    },
+    "val_d100_zero_prompt_intersection": {
+      "passed": true,
+      "detail": "prompt-string intersection between val_set and d100 is zero"
+    },
+    "train_probe_subset_d25": {
+      "passed": true,
+      "detail": "|train_probe|=200, |probe ∩ d25|=200"
+    },
+    "train_probe_subset_d100": {
+      "passed": true,
+      "detail": "train_probe ⊆ d25 ⊆ d50 ⊆ d100"
+    },
+    "sanity_subset_d25": {
+      "passed": true,
+      "detail": "|sanity ∩ d25|=64"
+    },
+    "sanity_clean_labels": {
+      "passed": true,
+      "detail": "all 64 sanity examples have noise_injected=false"
+    },
+    "val_clean_labels": {
+      "passed": true,
+      "detail": "all val_set examples have noise_injected=false"
+    },
+    "val_size_min_300": {
+      "passed": true,
+      "detail": "|val_set|=400 >= 300"
+    },
+    "dedup_counts": {
+      "passed": true,
+      "detail": "raw=2600, exact_dropped=400, near_dropped=200, deduped=2000"
+    },
+    "gate1_top_prefix_d100_le_10pct": {
+      "passed": true,
+      "detail": "top prefix share=0.0406 <= 0.1000 (top prefix='{\"requiere_escalamiento\": true, \"etiquetas\":', distinct=324)"
+    },
+    "gate1_top_prefix_val_set_le_10pct": {
+      "passed": true,
+      "detail": "val_set top prefix share=0.0550"
+    },
+    "gate1_top_prefix_d25_le_10pct": {
+      "passed": true,
+      "detail": "d25 top prefix share=0.0425"
+    },
+    "gate1_top_prefix_d50_le_10pct": {
+      "passed": true,
+      "detail": "d50 top prefix share=0.0350"
+    },
+    "gate1_top_prefix_train_probe_le_10pct": {
+      "passed": true,
+      "detail": "train_probe top prefix share=0.0500"
+    },
+    "gate1_top_prefix_sanity_64_le_10pct": {
+      "passed": true,
+      "detail": "sanity_64 top prefix share=0.0469"
+    },
+    "max_jaccard_val_d100_lt_085": {
+      "passed": true,
+      "detail": "exact max 5-word-shingle Jaccard val×d100=0.5205 (pair=('exp02-u0503', 'exp02-u0676')) < 0.85"
+    },
+    "zero_val_d100_pairs_over_085": {
+      "passed": true,
+      "detail": "pairs with Jaccard >= 0.85: 0"
+    },
+    "intra_deduped_pairs_over_threshold_zero": {
+      "passed": true,
+      "detail": "pairs in deduplicated 2000-row corpus with Jaccard >= 0.85: 0"
+    }
+  },
+  "gate1_prefix_repetition": {
+    "threshold": 0.1,
+    "per_split": {
+      "val_set": {
+        "n": 400,
+        "top_prefix_words": 3,
+        "top_prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+        "top_prefix_count": 22,
+        "top_prefix_share": 0.055,
+        "distinct_prefixes": 170,
+        "top_5_prefixes": [
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+            "count": 22,
+            "share": 0.055
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"componente\":",
+            "count": 18,
+            "share": 0.045
+          },
+          {
+            "prefix": "{\"severidad\": \"critica\", \"categoria\":",
+            "count": 17,
+            "share": 0.0425
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"categoria\":",
+            "count": 13,
+            "share": 0.0325
+          },
+          {
+            "prefix": "{\"severidad\": \"media\", \"etiquetas\":",
+            "count": 11,
+            "share": 0.0275
+          }
+        ]
+      },
+      "d25": {
+        "n": 400,
+        "top_prefix_words": 3,
+        "top_prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+        "top_prefix_count": 17,
+        "top_prefix_share": 0.0425,
+        "distinct_prefixes": 170,
+        "top_5_prefixes": [
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+            "count": 17,
+            "share": 0.0425
+          },
+          {
+            "prefix": "{\"severidad\": \"critica\", \"componente\":",
+            "count": 14,
+            "share": 0.035
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": false, \"categoria\":",
+            "count": 12,
+            "share": 0.03
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"categoria\":",
+            "count": 12,
+            "share": 0.03
+          },
+          {
+            "prefix": "{\"severidad\": \"alta\", \"etiquetas\":",
+            "count": 10,
+            "share": 0.025
+          }
+        ]
+      },
+      "d50": {
+        "n": 800,
+        "top_prefix_words": 3,
+        "top_prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+        "top_prefix_count": 28,
+        "top_prefix_share": 0.035,
+        "distinct_prefixes": 239,
+        "top_5_prefixes": [
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+            "count": 28,
+            "share": 0.035
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"categoria\":",
+            "count": 27,
+            "share": 0.03375
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": false, \"categoria\":",
+            "count": 21,
+            "share": 0.02625
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"componente\":",
+            "count": 21,
+            "share": 0.02625
+          },
+          {
+            "prefix": "{\"severidad\": \"critica\", \"componente\":",
+            "count": 19,
+            "share": 0.02375
+          }
+        ]
+      },
+      "d100": {
+        "n": 1600,
+        "top_prefix_words": 3,
+        "top_prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+        "top_prefix_count": 65,
+        "top_prefix_share": 0.040625,
+        "distinct_prefixes": 324,
+        "top_5_prefixes": [
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+            "count": 65,
+            "share": 0.040625
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"categoria\":",
+            "count": 56,
+            "share": 0.035
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"severidad\":",
+            "count": 52,
+            "share": 0.0325
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"componente\":",
+            "count": 43,
+            "share": 0.026875
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": false, \"categoria\":",
+            "count": 35,
+            "share": 0.021875
+          }
+        ]
+      },
+      "train_probe": {
+        "n": 200,
+        "top_prefix_words": 3,
+        "top_prefix": "{\"requiere_escalamiento\": true, \"categoria\":",
+        "top_prefix_count": 10,
+        "top_prefix_share": 0.05,
+        "distinct_prefixes": 115,
+        "top_5_prefixes": [
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"categoria\":",
+            "count": 10,
+            "share": 0.05
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+            "count": 8,
+            "share": 0.04
+          },
+          {
+            "prefix": "{\"severidad\": \"critica\", \"componente\":",
+            "count": 7,
+            "share": 0.035
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": false, \"categoria\":",
+            "count": 7,
+            "share": 0.035
+          },
+          {
+            "prefix": "{\"severidad\": \"baja\", \"categoria\":",
+            "count": 5,
+            "share": 0.025
+          }
+        ]
+      },
+      "sanity_64": {
+        "n": 64,
+        "top_prefix_words": 3,
+        "top_prefix": "{\"requiere_escalamiento\": false, \"severidad\":",
+        "top_prefix_count": 3,
+        "top_prefix_share": 0.046875,
+        "distinct_prefixes": 50,
+        "top_5_prefixes": [
+          {
+            "prefix": "{\"requiere_escalamiento\": false, \"severidad\":",
+            "count": 3,
+            "share": 0.046875
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": true, \"etiquetas\":",
+            "count": 3,
+            "share": 0.046875
+          },
+          {
+            "prefix": "{\"severidad\": \"alta\", \"etiquetas\":",
+            "count": 3,
+            "share": 0.046875
+          },
+          {
+            "prefix": "{\"etiquetas\": [\"disco_lleno\"], \"componente\":",
+            "count": 2,
+            "share": 0.03125
+          },
+          {
+            "prefix": "{\"requiere_escalamiento\": false, \"categoria\":",
+            "count": 2,
+            "share": 0.03125
+          }
+        ]
+      }
+    }
+  },
+  "gate2": {
+    "single_turn_exemption": true,
+    "rationale": "Task is single-turn structured JSON extraction/classification; output diversity is enforced via Gate 1 (key-order permutations) and diverse field combinations."
+  },
+  "leakage": {
+    "val_d100_id_intersection": 0,
+    "val_d100_prompt_intersection": 0,
+    "max_exact_shingle_jaccard": 0.5205479452054794,
+    "max_pair": [
+      "exp02-u0503",
+      "exp02-u0676"
+    ],
+    "pairs_over_threshold": 0,
+    "threshold": 0.85
+  }
+}

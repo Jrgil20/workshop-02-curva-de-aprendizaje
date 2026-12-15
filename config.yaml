@@ -1,0 +1,98 @@
+experiment: EXP-02
+seed: 42
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  splits_dir: data/splits
+  outputs_dir: outputs
+  checkpoints_dir: outputs/checkpoints
+  evals_dir: outputs/evals
+  results_dir: results
+  manifest: data/splits/split_manifest.json
+  schema_path: data/schema.json
+  canary_file: data/raw/canary_set.jsonl
+
+model:
+  id: Qwen/Qwen3-4B-Instruct-2507
+  fallback_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+  tokenizer_id: Qwen/Qwen3-4B-Instruct-2507
+  local_paths:
+    - /home/ucab-spark1/models/qwen3-4b-instruct
+    - ~/models/qwen3-4b-instruct
+  dtype: bfloat16
+  hf_hub_offline: true
+  local_files_only: true
+  enable_thinking: false
+  trust_remote_code: false
+
+dataset:
+  raw_min_rows: 2400
+  expected_dedup_total: 2000
+  val_size: 400
+  d25_size: 400
+  d50_size: 800
+  d100_size: 1600
+  train_probe_size: 200
+  sanity_size: 64
+  canary_size: 40
+  near_dup_threshold: 0.85
+  minhash_num_perm: 256
+  near_dup_lsh_candidate_threshold: 0.70
+  minhash_shingle_size: 5
+  gate1_top_prefix_words: 3
+  gate1_max_share: 0.10
+  label_noise_target_fraction: 0.10
+  task: structured_json_incident_triage
+
+training:
+  seed: 42
+  epochs: 4
+  micro_batch_size: 4
+  grad_accum: 4
+  max_seq_len: 1024
+  lr: 0.0002
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  scheduler: cosine
+  optimizer: adamw_torch_fused
+  gradient_checkpointing: true
+  eval_every_epochs: 0.5
+  eval_batch_size: 32
+  max_new_tokens: 192
+  checkpoint_selection_metric: val_task_metric
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: all-linear
+    bias: none
+
+sanity:
+  epochs: 25
+  micro_batch_size: 4
+  grad_accum: 4
+  max_seq_len: 1024
+  lr: 0.0002
+  weight_decay: 0.0
+  lora_dropout: 0.0
+  warmup_ratio: 0.05
+  scheduler: cosine
+  optimizer: adamw_torch_fused
+  gradient_checkpointing: true
+  eval_batch_size: 32
+  max_new_tokens: 192
+  abort_acc_floor: 0.90
+  abort_loss_ceiling: 0.10
+  pass_acc: 0.95
+  pass_loss: 0.05
+
+generation:
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  repetition_penalty: 1.0
+  num_beams: 1
+
+evaluation:
+  sets: [val_set, train_probe, canary]
