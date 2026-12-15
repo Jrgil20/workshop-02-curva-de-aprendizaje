@@ -25,3 +25,7 @@ Curva de aprendizaje anidada M0/M25/M50/M100 (400/800/1600 train, 400 val) con B
 1. Completar scripts 02–06 y generar splits anidados con asserts de inclusión estricta y `train ∩ val = ∅`.
 2. Dry-run CPU con `Qwen3Config` diminuto (masking `-100`, eval greedy, auditoría Top-30, reporte).
 3. Fijar `requirements.lock` y correr en Spark.
+
+## Actualización (cierre Cold Staging)
+
+Cold Staging completado: scripts, datasets auditados, `requirements.lock` y `results/dry_run_report.json` presentes. Dry-run CPU/mock ejecutado; NO hubo ejecución real en Spark. Próximo paso: Hot Burst en `dgx-spark` cuando se retome.
