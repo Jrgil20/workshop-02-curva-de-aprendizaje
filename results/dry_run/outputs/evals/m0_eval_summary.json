@@ -1,0 +1,96 @@
+{
+  "experiment": "EXP-02",
+  "tag": "m0",
+  "generated_at_utc": "2026-12-15T15:05:02.503152+00:00",
+  "model": {
+    "model_ref": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+    "model_resolution": "config_model_path",
+    "model_id": "tiny-qwen3-dryrun-local",
+    "dtype": "float32",
+    "device": "cpu",
+    "enable_thinking": false,
+    "adapter_path": null
+  },
+  "adapter_arg": "none",
+  "decoding": {
+    "do_sample": false,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "num_beams": 1,
+    "eval_batch_size": 16,
+    "max_new_tokens": 64,
+    "left_padding": true
+  },
+  "masking_assertion": {
+    "passed": true,
+    "prompt_tokens": 232,
+    "assistant_tokens": 51,
+    "prompt_all_minus_100": true,
+    "example_id": "exp02-u0001",
+    "unmasked_target_text": "{\"etiquetas\": [\"datos_corruptos\", \"dns\"], \"severidad\": \"baja\", \"componente\": \"gateway_edge\", \"requiere_escalamiento\": true, \"categoria\": \"red\"}<|im_end|>",
+    "prompt_end_preview": " afectados. Se registran datos corruptos y fallos de DNS. Se observan cortes de conectividad y pérdida de paquetes entre nodos.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "sets": {
+    "val_set": {
+      "set": "val_set",
+      "n": 12,
+      "task_metric": 0.0,
+      "exact_match_rate": 0.0,
+      "schema_valid_rate": 0.0,
+      "json_parse_rate": 0.0,
+      "categoria_macro_f1": 0.0,
+      "repetition_loop_count": 2,
+      "truncated_count": 12,
+      "failure_tag_counts": {
+        "truncation": 12,
+        "schema_error": 12
+      },
+      "predictions_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m0_val_set.jsonl",
+      "prediction_file_sha256": "880ff7a4ab9edeb91dcefac12a2c1b6c3109f657cbb516a74d21300c6848df95",
+      "eval_loss": 6.4042067989226314,
+      "assistant_tokens": 620,
+      "examples": 12,
+      "prompt_all_minus_100": true
+    },
+    "train_probe": {
+      "set": "train_probe",
+      "n": 4,
+      "task_metric": 0.0,
+      "exact_match_rate": 0.0,
+      "schema_valid_rate": 0.0,
+      "json_parse_rate": 0.0,
+      "categoria_macro_f1": 0.0,
+      "repetition_loop_count": 2,
+      "truncated_count": 4,
+      "failure_tag_counts": {
+        "truncation": 4,
+        "schema_error": 4
+      },
+      "predictions_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m0_train_probe.jsonl",
+      "prediction_file_sha256": "b64f9716d8fb6430bc3d8ad710ea642c1eaf9866d824c9ec76e492e5b85d023b"
+    },
+    "canary": {
+      "set": "canary",
+      "n": 6,
+      "canary_score": 0.0,
+      "canary_score_pct": 0.0,
+      "repetition_loop_count": 1,
+      "by_category": {
+        "razonamiento": 0.0,
+        "seguimiento_instrucciones": 0.0,
+        "sentido_comun_negacion": 0.0
+      },
+      "predictions_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m0_canary.jsonl",
+      "prediction_file_sha256": "b6198f1ab8453d92c41e78311f6717ca5cc97bc1932d7556b8834af78a72d761"
+    }
+  },
+  "telemetry": {
+    "wall_time_sec": 5.25930380821228,
+    "peak_cuda_allocated_gib": 0.0,
+    "peak_cuda_reserved_gib": 0.0,
+    "peak_rss_gib": 0.5227,
+    "device": "cpu",
+    "dtype": "float32"
+  }
+}

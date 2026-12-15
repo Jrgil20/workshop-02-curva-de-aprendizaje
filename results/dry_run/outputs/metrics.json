@@ -1,0 +1,375 @@
+{
+  "experiment": "EXP-02",
+  "schema_version": "exp02.metrics.v1",
+  "generated_at_utc": "2026-12-15T15:06:58.650319+00:00",
+  "dry_run": true,
+  "git_commit": "aa5376c33451760df6a531dd228540f0dbc04e72",
+  "git_status_short": [
+    " M ../../data/splits/split_manifest.json",
+    " M ../data_audit.json",
+    " M ../../src/01_prepare_splits.py",
+    " M ../../src/common.py",
+    "?? ../../data/README.md",
+    "?? ../../requirements.in",
+    "?? ../../requirements.lock",
+    "?? ./",
+    "?? ../../src/03_sanity_overfit.py",
+    "?? ../../src/04_train_curve.py",
+    "?? ../../src/05_audit_per_example_loss.py",
+    "?? ../../src/06_analyze_and_plot.py",
+    "?? ../../tests/"
+  ],
+  "git_status_clean": false,
+  "seed": 42,
+  "model_id": "tiny-qwen3-dryrun-local",
+  "model_refs_used": {
+    "m25": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+    "m50": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+    "m100": "/tmp/opencode/exp02-tiny/tiny_qwen3"
+  },
+  "hardware": "CPU (x86_64)",
+  "task_metric_name": "exact_match (strict JSON schema + canonical field equality)",
+  "checkpoint_selection_metric": "val_task_metric",
+  "checkpoint_selection_assertion": {
+    "passed": true,
+    "per_split": {
+      "m25": {
+        "passed": true,
+        "selection_metric": "val_task_metric",
+        "best_step": 1,
+        "max_val_task_metric": 0.0,
+        "best_val_task_metric": 0.0,
+        "argmin_eval_loss_step": 2
+      },
+      "m50": {
+        "passed": true,
+        "selection_metric": "val_task_metric",
+        "best_step": 2,
+        "max_val_task_metric": 0.0,
+        "best_val_task_metric": 0.0,
+        "argmin_eval_loss_step": 3
+      },
+      "m100": {
+        "passed": true,
+        "selection_metric": "val_task_metric",
+        "best_step": 3,
+        "max_val_task_metric": 0.0,
+        "best_val_task_metric": 0.0,
+        "argmin_eval_loss_step": 6
+      }
+    }
+  },
+  "models": {
+    "M0": {
+      "label": "M0",
+      "tag": "m0",
+      "split": "none",
+      "train_rows": 0,
+      "best_epoch": null,
+      "best_step": null,
+      "eval_loss": 6.4042067989226314,
+      "val_task_metric": 0.0,
+      "val_task_metric_pct": 0.0,
+      "train_probe_task_metric": 0.0,
+      "train_probe_task_metric_pct": 0.0,
+      "delta_gen": 0.0,
+      "delta_gen_pp": 0.0,
+      "canary_score": 0.0,
+      "canary_score_pct": 0.0,
+      "canary_repetition_loop_count": 1,
+      "val_json_schema_valid_rate": 0.0,
+      "val_categoria_macro_f1": 0.0,
+      "val_failure_tag_counts": {
+        "truncation": 12,
+        "schema_error": 12
+      },
+      "canary_by_category": {
+        "razonamiento": 0.0,
+        "seguimiento_instrucciones": 0.0,
+        "sentido_comun_negacion": 0.0
+      },
+      "best_val_task_metric_history": null,
+      "argmin_eval_loss_step": null,
+      "argmin_eval_loss_value": null,
+      "checkpoint_selection_metric": null,
+      "checkpoint_dir": null,
+      "wall_time_sec": 5.25930380821228,
+      "peak_cuda_allocated_gib": 0.0,
+      "peak_rss_gib": 0.5227,
+      "n_val_eval": 12,
+      "n_train_probe_eval": 4,
+      "n_canary_eval": 6
+    },
+    "M25": {
+      "label": "M25",
+      "tag": "m25",
+      "split": "d25",
+      "train_rows": 8,
+      "best_epoch": 0.5,
+      "best_step": 1,
+      "eval_loss": 6.398171603295111,
+      "val_task_metric": 0.0,
+      "val_task_metric_pct": 0.0,
+      "train_probe_task_metric": 0.0,
+      "train_probe_task_metric_pct": 0.0,
+      "delta_gen": 0.0,
+      "delta_gen_pp": 0.0,
+      "canary_score": 0.0,
+      "canary_score_pct": 0.0,
+      "canary_repetition_loop_count": 0,
+      "val_json_schema_valid_rate": 0.0,
+      "val_categoria_macro_f1": 0.0,
+      "val_failure_tag_counts": {
+        "truncation": 12,
+        "schema_error": 12
+      },
+      "canary_by_category": {
+        "razonamiento": 0.0,
+        "seguimiento_instrucciones": 0.0,
+        "sentido_comun_negacion": 0.0
+      },
+      "best_val_task_metric_history": 0.0,
+      "argmin_eval_loss_step": 2,
+      "argmin_eval_loss_value": 6.395177582771548,
+      "checkpoint_selection_metric": "val_task_metric",
+      "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m25_best",
+      "wall_time_sec": 5.676743030548096,
+      "peak_cuda_allocated_gib": 0.0,
+      "peak_rss_gib": 0.5451,
+      "n_val_eval": 12,
+      "n_train_probe_eval": 4,
+      "n_canary_eval": 6
+    },
+    "M50": {
+      "label": "M50",
+      "tag": "m50",
+      "split": "d50",
+      "train_rows": 12,
+      "best_epoch": 0.6667,
+      "best_step": 2,
+      "eval_loss": 6.393490994361139,
+      "val_task_metric": 0.0,
+      "val_task_metric_pct": 0.0,
+      "train_probe_task_metric": 0.0,
+      "train_probe_task_metric_pct": 0.0,
+      "delta_gen": 0.0,
+      "delta_gen_pp": 0.0,
+      "canary_score": 0.0,
+      "canary_score_pct": 0.0,
+      "canary_repetition_loop_count": 1,
+      "val_json_schema_valid_rate": 0.0,
+      "val_categoria_macro_f1": 0.0,
+      "val_failure_tag_counts": {
+        "truncation": 12,
+        "schema_error": 12
+      },
+      "canary_by_category": {
+        "razonamiento": 0.0,
+        "seguimiento_instrucciones": 0.0,
+        "sentido_comun_negacion": 0.0
+      },
+      "best_val_task_metric_history": 0.0,
+      "argmin_eval_loss_step": 3,
+      "argmin_eval_loss_value": 6.391980964906754,
+      "checkpoint_selection_metric": "val_task_metric",
+      "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m50_best",
+      "wall_time_sec": 6.619658470153809,
+      "peak_cuda_allocated_gib": 0.0,
+      "peak_rss_gib": 0.5419,
+      "n_val_eval": 12,
+      "n_train_probe_eval": 4,
+      "n_canary_eval": 6
+    },
+    "M100": {
+      "label": "M100",
+      "tag": "m100",
+      "split": "d100",
+      "train_rows": 24,
+      "best_epoch": 0.5,
+      "best_step": 3,
+      "eval_loss": 6.388325598932082,
+      "val_task_metric": 0.0,
+      "val_task_metric_pct": 0.0,
+      "train_probe_task_metric": 0.0,
+      "train_probe_task_metric_pct": 0.0,
+      "delta_gen": 0.0,
+      "delta_gen_pp": 0.0,
+      "canary_score": 0.0,
+      "canary_score_pct": 0.0,
+      "canary_repetition_loop_count": 1,
+      "val_json_schema_valid_rate": 0.0,
+      "val_categoria_macro_f1": 0.0,
+      "val_failure_tag_counts": {
+        "truncation": 12,
+        "schema_error": 12
+      },
+      "canary_by_category": {
+        "razonamiento": 0.0,
+        "seguimiento_instrucciones": 0.0,
+        "sentido_comun_negacion": 0.0
+      },
+      "best_val_task_metric_history": 0.0,
+      "argmin_eval_loss_step": 6,
+      "argmin_eval_loss_value": 6.383395139632687,
+      "checkpoint_selection_metric": "val_task_metric",
+      "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m100_best",
+      "wall_time_sec": 28.341471910476685,
+      "peak_cuda_allocated_gib": 0.0,
+      "peak_rss_gib": 0.5429,
+      "n_val_eval": 12,
+      "n_train_probe_eval": 4,
+      "n_canary_eval": 6
+    }
+  },
+  "best_checkpoints": {
+    "M0": {
+      "tag": "m0",
+      "best_epoch": null,
+      "best_step": null,
+      "checkpoint_dir": null,
+      "selection_metric": null
+    },
+    "M25": {
+      "tag": "m25",
+      "best_epoch": 0.5,
+      "best_step": 1,
+      "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m25_best",
+      "selection_metric": "val_task_metric"
+    },
+    "M50": {
+      "tag": "m50",
+      "best_epoch": 0.6667,
+      "best_step": 2,
+      "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m50_best",
+      "selection_metric": "val_task_metric"
+    },
+    "M100": {
+      "tag": "m100",
+      "best_epoch": 0.5,
+      "best_step": 3,
+      "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m100_best",
+      "selection_metric": "val_task_metric"
+    }
+  },
+  "per_split_time_series": {
+    "M25": [
+      {
+        "epoch": 0.5,
+        "step": 1,
+        "train_loss": 6.410438537597656,
+        "eval_loss": 6.398171603295111,
+        "val_task_metric": 0.0
+      },
+      {
+        "epoch": 1.0,
+        "step": 2,
+        "train_loss": 6.418715000152588,
+        "eval_loss": 6.395177582771548,
+        "val_task_metric": 0.0
+      }
+    ],
+    "M50": [
+      {
+        "epoch": 0.6667,
+        "step": 2,
+        "train_loss": 6.4134681224823,
+        "eval_loss": 6.393490994361139,
+        "val_task_metric": 0.0
+      },
+      {
+        "epoch": 1.0,
+        "step": 3,
+        "train_loss": 6.404263019561768,
+        "eval_loss": 6.391980964906754,
+        "val_task_metric": 0.0
+      }
+    ],
+    "M100": [
+      {
+        "epoch": 0.5,
+        "step": 3,
+        "train_loss": 6.413297971089681,
+        "eval_loss": 6.388325598932082,
+        "val_task_metric": 0.0
+      },
+      {
+        "epoch": 1.0,
+        "step": 6,
+        "train_loss": 6.404975811640422,
+        "eval_loss": 6.383395139632687,
+        "val_task_metric": 0.0
+      }
+    ]
+  },
+  "delta_gen": {
+    "M0": 0.0,
+    "M25": 0.0,
+    "M50": 0.0,
+    "M100": 0.0
+  },
+  "delta_gen_units": "percentage points (train_probe - val_set)",
+  "slope_100_50": 0.0,
+  "slope_100_50_pp": 0.0,
+  "canary_score": {
+    "M0": 0.0,
+    "M25": 0.0,
+    "M50": 0.0,
+    "M100": 0.0
+  },
+  "canary_score_pct": {
+    "M0": 0.0,
+    "M25": 0.0,
+    "M50": 0.0,
+    "M100": 0.0
+  },
+  "canary_relative_drop_m100": null,
+  "peak_cuda_allocated_gib": 0.0,
+  "peak_cuda_reserved_gib": 0.0,
+  "peak_rss_gib": 0.5451,
+  "wall_time_sec": 45.89717721939087,
+  "diagnosis": {
+    "primary": "Límite de Capacidad (Alto Sesgo)",
+    "matches": [
+      "Límite de Capacidad (Alto Sesgo)",
+      "Contradicciones Internas"
+    ],
+    "forgetting_flag": false,
+    "inputs": {
+      "train_probe_m100": 0.0,
+      "val_m25": 0.0,
+      "val_m50": 0.0,
+      "val_m100": 0.0,
+      "slope_100_50_pp": 0.0,
+      "delta_gen_m25_pp": 0.0,
+      "delta_gen_m100_pp": 0.0,
+      "val_gain_m25_to_m100_pp": 0.0,
+      "canary_m0": 0.0,
+      "canary_m100": 0.0,
+      "canary_relative_drop": null
+    }
+  },
+  "top30_loss_tie_breaker": {
+    "top30_noise_overlap": {
+      "count": 3,
+      "fraction": 0.1,
+      "definition": "ground-truth meta.noise_injected among top-30 high-loss rows"
+    },
+    "decision": "Model/LoRA Capacity or other bottleneck (top-30 anomalous fraction < 25%) — inspect hard cases before scaling"
+  },
+  "sanity_gate": {
+    "verdict": "NOT_RUN"
+  },
+  "failures_10": {
+    "file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/failures_10.md",
+    "total_m100_val_failures": 12,
+    "shown": 10
+  },
+  "canary_comparison_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/canary_comparison.md",
+  "learning_curve_png": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/learning_curve.png",
+  "top30_high_loss_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/top30_high_loss.md",
+  "loss_audit_summary_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/loss_audit_summary.json",
+  "splits_manifest": {
+    "file": null,
+    "note": "manifest not present (dry-run fixture)"
+  }
+}

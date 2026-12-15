@@ -402,7 +402,7 @@ def main() -> int:
     )
 
     # Also verify maximum exact Jaccard among deduped corpus rows is < 0.85
-    deduped_sets = sorted(shingle_sets.values(), key=len) if False else [
+    deduped_sets = [
         shingle_set(r["prompt"] + "\n" + r["output"], shingle_k) for r in deduped
     ]
     # (reuse precomputed shingle sets when possible; this check is intra-corpus safety)
@@ -464,6 +464,7 @@ def main() -> int:
         "config": {
             "seed": seed,
             "near_dup_threshold": threshold,
+            "near_dup_lsh_candidate_threshold": lsh_candidate_threshold,
             "minhash_num_perm": num_perm,
             "minhash_shingle_size": shingle_k,
             "split_sizes": {
@@ -505,7 +506,10 @@ def main() -> int:
             "total_dropped": len(exact_dropped) + len(near_dropped),
             "deduped_rows": deduped_count,
             "exact_hash": "SHA-256 over NFKC-lowercased whitespace-normalized prompt + newline + output",
-            "near_hash": "datasketch MinHashLSH on 5-word shingles, threshold 0.85, num_perm=256, seed=42",
+            "near_hash": (
+                "datasketch MinHashLSH on 5-word shingles (candidate threshold 0.70 for high recall, "
+                "num_perm=256, seed=42) followed by exact Jaccard >= 0.85 verification"
+            ),
             "near_duplicate_examples": near_dropped[:10],
             "exact_duplicate_examples": exact_dropped[:10],
         },

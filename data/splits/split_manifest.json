@@ -1,10 +1,11 @@
 {
   "experiment": "EXP-02",
   "schema_version": "exp02.split_manifest.v1",
-  "generated_at_utc": "2026-12-15T14:55:25.041397+00:00",
+  "generated_at_utc": "2026-12-15T15:04:05.178551+00:00",
   "config": {
     "seed": 42,
     "near_dup_threshold": 0.85,
+    "near_dup_lsh_candidate_threshold": 0.7,
     "minhash_num_perm": 256,
     "minhash_shingle_size": 5,
     "split_sizes": {
@@ -47,7 +48,7 @@
     "total_dropped": 600,
     "deduped_rows": 2000,
     "exact_hash": "SHA-256 over NFKC-lowercased whitespace-normalized prompt + newline + output",
-    "near_hash": "datasketch MinHashLSH on 5-word shingles, threshold 0.85, num_perm=256, seed=42",
+    "near_hash": "datasketch MinHashLSH on 5-word shingles (candidate threshold 0.70 for high recall, num_perm=256, seed=42) followed by exact Jaccard >= 0.85 verification",
     "near_duplicate_examples": [
       {
         "id": "exp02-near0001",

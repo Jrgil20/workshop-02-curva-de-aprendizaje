@@ -1,0 +1,306 @@
+{
+  "experiment": "EXP-02",
+  "tag": "m100",
+  "generated_at_utc": "2026-12-15T15:06:50.685065+00:00",
+  "model": {
+    "model_ref": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+    "model_resolution": "config_model_path",
+    "model_id": "tiny-qwen3-dryrun-local",
+    "dtype": "float32",
+    "device": "cpu",
+    "enable_thinking": false,
+    "adapter_path": "/tmp/opencode/exp02-tiny/checkpoints/m100_best"
+  },
+  "adapter_arg": "/tmp/opencode/exp02-tiny/checkpoints/m100_best",
+  "adapter_path": "/tmp/opencode/exp02-tiny/checkpoints/m100_best",
+  "rows_audited": 36,
+  "splits": {
+    "d100_train": 24,
+    "val_set": 12
+  },
+  "masking_assertion": {
+    "sample0": {
+      "passed": true,
+      "prompt_tokens": 263,
+      "assistant_tokens": 54,
+      "prompt_all_minus_100": true,
+      "example_id": "exp02-u1616",
+      "unmasked_target_text": "{\"severidad\": \"critica\", \"requiere_escalamiento\": true, \"categoria\": \"almacenamiento\", \"etiquetas\": [\"memoria_alta\", \"replica_retrasada\"], \"componente\": \"portal_web\"}<|im_end|>",
+      "prompt_end_preview": "miento de objetos devuelve errores por cuota agotada. Además, el monitoreo muestra consumo alto de memoria y réplica retrasada.<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "examples_checked": 36,
+    "all_prompt_minus_100": true,
+    "all_have_assistant_tokens": true,
+    "assistant_tokens_total": 1896,
+    "prompt_tokens_total": 9029,
+    "normalization": "sum token CE over assistant targets / assistant target token count"
+  },
+  "overall_mean_normalized_loss": 6.399364447374018,
+  "loss_by_split": {
+    "train": {
+      "n": 24,
+      "mean_normalized_loss": 6.404590651094568,
+      "assistant_tokens": 1276
+    },
+    "val": {
+      "n": 12,
+      "mean_normalized_loss": 6.388912039932918,
+      "assistant_tokens": 620
+    }
+  },
+  "top30": [
+    {
+      "rank": 1,
+      "index": "exp02-u1975",
+      "split": "train",
+      "assistant_tokens": 57,
+      "normalized_loss": 6.42581497995477,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 2,
+      "index": "exp02-u1181",
+      "split": "train",
+      "assistant_tokens": 60,
+      "normalized_loss": 6.422730509440104,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 3,
+      "index": "exp02-u0298",
+      "split": "train",
+      "assistant_tokens": 55,
+      "normalized_loss": 6.420496715198864,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 4,
+      "index": "exp02-u1616",
+      "split": "train",
+      "assistant_tokens": 54,
+      "normalized_loss": 6.419576009114583,
+      "meta_noise_injected": true
+    },
+    {
+      "rank": 5,
+      "index": "exp02-u1241",
+      "split": "train",
+      "assistant_tokens": 42,
+      "normalized_loss": 6.415811447870164,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 6,
+      "index": "exp02-u1230",
+      "split": "train",
+      "assistant_tokens": 48,
+      "normalized_loss": 6.4157155354817705,
+      "meta_noise_injected": true
+    },
+    {
+      "rank": 7,
+      "index": "exp02-u1825",
+      "split": "train",
+      "assistant_tokens": 54,
+      "normalized_loss": 6.415541472258391,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 8,
+      "index": "exp02-u0952",
+      "split": "train",
+      "assistant_tokens": 60,
+      "normalized_loss": 6.412635294596354,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 9,
+      "index": "exp02-u1830",
+      "split": "train",
+      "assistant_tokens": 67,
+      "normalized_loss": 6.412064737348414,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 10,
+      "index": "exp02-u1044",
+      "split": "train",
+      "assistant_tokens": 54,
+      "normalized_loss": 6.411212497287327,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 11,
+      "index": "exp02-u1172",
+      "split": "train",
+      "assistant_tokens": 49,
+      "normalized_loss": 6.407974554567921,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 12,
+      "index": "exp02-u1440",
+      "split": "train",
+      "assistant_tokens": 50,
+      "normalized_loss": 6.405032958984375,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 13,
+      "index": "exp02-u0062",
+      "split": "val",
+      "assistant_tokens": 40,
+      "normalized_loss": 6.403965759277344,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 14,
+      "index": "exp02-u0434",
+      "split": "train",
+      "assistant_tokens": 63,
+      "normalized_loss": 6.402481805710566,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 15,
+      "index": "exp02-u1815",
+      "split": "train",
+      "assistant_tokens": 47,
+      "normalized_loss": 6.40234375,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 16,
+      "index": "exp02-u0920",
+      "split": "train",
+      "assistant_tokens": 56,
+      "normalized_loss": 6.40232903616769,
+      "meta_noise_injected": true
+    },
+    {
+      "rank": 17,
+      "index": "exp02-u0878",
+      "split": "train",
+      "assistant_tokens": 50,
+      "normalized_loss": 6.401788940429688,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 18,
+      "index": "exp02-u0032",
+      "split": "val",
+      "assistant_tokens": 54,
+      "normalized_loss": 6.401733963577835,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 19,
+      "index": "exp02-u0189",
+      "split": "train",
+      "assistant_tokens": 45,
+      "normalized_loss": 6.401621500651042,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 20,
+      "index": "exp02-u0222",
+      "split": "train",
+      "assistant_tokens": 44,
+      "normalized_loss": 6.400788740678267,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 21,
+      "index": "exp02-u0031",
+      "split": "val",
+      "assistant_tokens": 50,
+      "normalized_loss": 6.396464233398437,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 22,
+      "index": "exp02-u0001",
+      "split": "val",
+      "assistant_tokens": 51,
+      "normalized_loss": 6.395610734528186,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 23,
+      "index": "exp02-u0058",
+      "split": "val",
+      "assistant_tokens": 51,
+      "normalized_loss": 6.394531848383885,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 24,
+      "index": "exp02-u0064",
+      "split": "val",
+      "assistant_tokens": 54,
+      "normalized_loss": 6.393319023980035,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 25,
+      "index": "exp02-u0406",
+      "split": "train",
+      "assistant_tokens": 47,
+      "normalized_loss": 6.390160743226397,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 26,
+      "index": "exp02-u1452",
+      "split": "train",
+      "assistant_tokens": 63,
+      "normalized_loss": 6.3897598508804565,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 27,
+      "index": "exp02-u0831",
+      "split": "train",
+      "assistant_tokens": 46,
+      "normalized_loss": 6.388062186863111,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 28,
+      "index": "exp02-u0046",
+      "split": "val",
+      "assistant_tokens": 46,
+      "normalized_loss": 6.386278898819633,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 29,
+      "index": "exp02-u0876",
+      "split": "train",
+      "assistant_tokens": 58,
+      "normalized_loss": 6.38555908203125,
+      "meta_noise_injected": false
+    },
+    {
+      "rank": 30,
+      "index": "exp02-u1634",
+      "split": "train",
+      "assistant_tokens": 55,
+      "normalized_loss": 6.384657981178977,
+      "meta_noise_injected": false
+    }
+  ],
+  "top30_mean_normalized_loss": 6.403535493062861,
+  "top30_noise_overlap": {
+    "count": 3,
+    "fraction": 0.1,
+    "definition": "ground-truth meta.noise_injected among top-30 high-loss rows"
+  },
+  "per_example_loss_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/per_example_loss.jsonl",
+  "top30_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/top30_high_loss.md",
+  "wall_time_sec": 6.878810405731201,
+  "peak_cuda_allocated_gib": 0.0,
+  "peak_cuda_reserved_gib": 0.0,
+  "peak_rss_gib": 0.5201,
+  "device": "cpu"
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EXP-02 incident triage output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "categoria",
+    "severidad",
+    "componente",
+    "requiere_escalamiento",
+    "etiquetas"
+  ],
+  "properties": {
+    "categoria": {
+      "type": "string",
+      "enum": [
+        "red",
+        "base_de_datos",
+        "autenticacion",
+        "despliegue",
+        "rendimiento",
+        "seguridad",
+        "almacenamiento",
+        "aplicacion"
+      ]
+    },
+    "severidad": {
+      "type": "string",
+      "enum": [
+        "baja",
+        "media",
+        "alta",
+        "critica"
+      ]
+    },
+    "componente": {
+      "type": "string",
+      "enum": [
+        "almacen_blob",
+        "api_catalogo",
+        "api_pagos",
+        "app_movil",
+        "balanceador",
+        "cache_redis",
+        "cola_eventos",
+        "db_analitica",
+        "db_principal",
+        "dns_service",
+        "gateway_edge",
+        "gestor_secretos",
+        "orquestador_deploy",
+        "pipeline_ci",
+        "portal_web",
+        "registro_imagenes",
+        "replica_lectura",
+        "servicio_auth",
+        "sso_portal",
+        "token_service",
+        "volumen_datos",
+        "vpn_acceso",
+        "waf_perimetro",
+        "worker_batch"
+      ]
+    },
+    "requiere_escalamiento": {
+      "type": "boolean"
+    },
+    "etiquetas": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "acceso_denegado",
+          "certificado_expirado",
+          "cpu_alta",
+          "datos_corruptos",
+          "deploy_fallido",
+          "desconexion",
+          "disco_lleno",
+          "dns",
+          "error_500",
+          "firma_invalida",
+          "fuga_datos",
+          "latencia",
+          "memoria_alta",
+          "phishing",
+          "replica_retrasada",
+          "timeout"
+        ]
+      }
+    }
+  }
+}

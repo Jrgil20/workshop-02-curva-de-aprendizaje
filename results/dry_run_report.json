@@ -1,0 +1,748 @@
+{
+  "dry_run": true,
+  "experiment": "EXP-02",
+  "generated_at_utc": "2026-12-15T15:06:59.878893+00:00",
+  "workspace": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+  "python": "/tmp/opencode/staging-venv/bin/python",
+  "note": "Mechanical CPU dry-run with a randomly initialized tiny Qwen3ForCausalLM (hidden=64, layers=2, ~151k params) and a tiny split fixture derived from real EXP-02 rows. NOT experimental evidence; no Qwen3-4B weights were loaded locally.",
+  "fixture": {
+    "tiny_model_path": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+    "checkpoints_dir": "/tmp/opencode/exp02-tiny/checkpoints",
+    "config": "results/dry_run/config_dryrun.yaml",
+    "data_dir": "results/dry_run/data",
+    "outputs_dir": "results/dry_run/outputs",
+    "model_max_new_tokens": 64,
+    "model_epochs": 1,
+    "model_micro_batch": 2,
+    "model_grad_accum": 2
+  },
+  "commands": [
+    {
+      "step": "unit_tests_masking",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "duration_sec": 8.656,
+      "stdout": "",
+      "stderr": "test_encode_example_masks_every_prompt_token (test_masking.TestAssistantOnlyMasking.test_encode_example_masks_every_prompt_token) ... ok\ntest_loss_audit_uses_only_unmasked_assistant_tokens (test_masking.TestAssistantOnlyMasking.test_loss_audit_uses_only_unmasked_assistant_tokens) ... ok\ntest_training_collator_masks_prompt_and_padding (test_masking.TestAssistantOnlyMasking.test_training_collator_masks_prompt_and_padding) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.029s\n\nOK\n"
+    },
+    {
+      "step": "r1_m0_eval",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_eval_model.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml --tag m0 --adapter none",
+      "exit_code": 0,
+      "duration_sec": 10.56,
+      "stdout": "{\n  \"tag\": \"m0\",\n  \"model_ref\": \"/tmp/opencode/exp02-tiny/tiny_qwen3\",\n  \"model_resolution\": \"config_model_path\",\n  \"adapter_path\": null,\n  \"sets\": {\n    \"val_set\": {\n      \"n\": 12,\n      \"task_metric\": 0.0,\n      \"exact_match_rate\": 0.0,\n      \"schema_valid_rate\": 0.0,\n      \"canary_score\": null,\n      \"eval_loss\": 6.4042067989226314\n    },\n    \"train_probe\": {\n      \"n\": 4,\n      \"task_metric\": 0.0,\n      \"exact_match_rate\": 0.0,\n      \"schema_valid_rate\": 0.0,\n      \"canary_score\": null,\n      \"eval_loss\": null\n    },\n    \"canary\": {\n      \"n\": 6,\n      \"task_metric\": null,\n      \"exact_match_rate\": null,\n      \"schema_valid_rate\": null,\n      \"canary_score\": 0.0,\n      \"eval_loss\": null\n    }\n  },\n  \"masking_assertion_passed\": true,\n  \"wall_time_sec\": 5.259,\n  \"summary_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m0_eval_summary.json\"\n}\n",
+      "stderr": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "parsed_output": {
+        "tag": "m0",
+        "model_ref": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+        "model_resolution": "config_model_path",
+        "adapter_path": null,
+        "sets": {
+          "val_set": {
+            "n": 12,
+            "task_metric": 0.0,
+            "exact_match_rate": 0.0,
+            "schema_valid_rate": 0.0,
+            "canary_score": null,
+            "eval_loss": 6.4042067989226314
+          },
+          "train_probe": {
+            "n": 4,
+            "task_metric": 0.0,
+            "exact_match_rate": 0.0,
+            "schema_valid_rate": 0.0,
+            "canary_score": null,
+            "eval_loss": null
+          },
+          "canary": {
+            "n": 6,
+            "task_metric": null,
+            "exact_match_rate": null,
+            "schema_valid_rate": null,
+            "canary_score": 0.0,
+            "eval_loss": null
+          }
+        },
+        "masking_assertion_passed": true,
+        "wall_time_sec": 5.259,
+        "summary_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m0_eval_summary.json"
+      }
+    },
+    {
+      "step": "r2_m25_train_d25",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/04_train_curve.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml --split d25 --tag m25",
+      "exit_code": 0,
+      "duration_sec": 10.468,
+      "stdout": "MASKING_ASSERTION_SAMPLE0 {\"passed\": true, \"prompt_tokens\": 263, \"assistant_tokens\": 54, \"prompt_all_minus_100\": true, \"example_id\": \"exp02-u1616\", \"unmasked_target_text\": \"{\\\"severidad\\\": \\\"critica\\\", \\\"requiere_escalamiento\\\": true, \\\"categoria\\\": \\\"almacenamiento\\\", \\\"etiquetas\\\": [\\\"memoria_alta\\\", \\\"replica_retrasada\\\"], \\\"componente\\\": \\\"portal_web\\\"}<|im_end|>\", \"prompt_end_preview\": \"miento de objetos devuelve errores por cuota agotada. Además, el monitoreo muestra consumo alto de memoria y réplica retrasada.<|im_end|>\\n<|im_start|>assistant\\n\"}\n{\n  \"tag\": \"m25\",\n  \"split\": \"d25\",\n  \"rows\": 8,\n  \"steps_per_epoch\": 2,\n  \"total_steps\": 2,\n  \"eval_count\": 2,\n  \"best\": {\n    \"step\": 1,\n    \"epoch\": 0.5,\n    \"train_loss\": 6.410438537597656,\n    \"eval_loss\": 6.398171603295111,\n    \"val_task_metric\": 0.0,\n    \"val_exact_match_rate\": 0.0,\n    \"val_schema_valid_rate\": 0.0,\n    \"val_categoria_macro_f1\": 0.0,\n    \"val_n\": 12,\n    \"eval_wall_time_sec\": 1.04,\n    \"lr\": 0.0002,\n    \"checkpoint_dir\": \"/tmp/opencode/exp02-tiny/checkpoints/m25_best\",\n    \"selection_metric\": \"val_task_metric\"\n  },\n  \"argmin_eval_loss\": {\n    \"step\": 2,\n    \"epoch\": 1.0,\n    \"train_loss\": 6.418715000152588,\n    \"eval_loss\": 6.395177582771548,\n    \"val_task_metric\": 0.0,\n    \"val_exact_match_rate\": 0.0,\n    \"val_schema_valid_rate\": 0.0,\n    \"val_categoria_macro_f1\": 0.0,\n    \"val_n\": 12,\n    \"eval_wall_time_sec\": 1.138,\n    \"lr\": 0.0001\n  },\n  \"optimizer_actual\": \"adamw_torch_fused\",\n  \"masking_assertion_passed\": true,\n  \"wall_time_sec\": 5.677,\n  \"history_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/train_m25_history.json\"\n}\n",
+      "stderr": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n"
+    },
+    {
+      "step": "r3_m50_train_d50",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/04_train_curve.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml --split d50 --tag m50",
+      "exit_code": 0,
+      "duration_sec": 11.309,
+      "stdout": "MASKING_ASSERTION_SAMPLE0 {\"passed\": true, \"prompt_tokens\": 263, \"assistant_tokens\": 54, \"prompt_all_minus_100\": true, \"example_id\": \"exp02-u1616\", \"unmasked_target_text\": \"{\\\"severidad\\\": \\\"critica\\\", \\\"requiere_escalamiento\\\": true, \\\"categoria\\\": \\\"almacenamiento\\\", \\\"etiquetas\\\": [\\\"memoria_alta\\\", \\\"replica_retrasada\\\"], \\\"componente\\\": \\\"portal_web\\\"}<|im_end|>\", \"prompt_end_preview\": \"miento de objetos devuelve errores por cuota agotada. Además, el monitoreo muestra consumo alto de memoria y réplica retrasada.<|im_end|>\\n<|im_start|>assistant\\n\"}\n{\n  \"tag\": \"m50\",\n  \"split\": \"d50\",\n  \"rows\": 12,\n  \"steps_per_epoch\": 3,\n  \"total_steps\": 3,\n  \"eval_count\": 2,\n  \"best\": {\n    \"step\": 2,\n    \"epoch\": 0.6667,\n    \"train_loss\": 6.4134681224823,\n    \"eval_loss\": 6.393490994361139,\n    \"val_task_metric\": 0.0,\n    \"val_exact_match_rate\": 0.0,\n    \"val_schema_valid_rate\": 0.0,\n    \"val_categoria_macro_f1\": 0.0,\n    \"val_n\": 12,\n    \"eval_wall_time_sec\": 1.251,\n    \"lr\": 0.00015000000000000001,\n    \"checkpoint_dir\": \"/tmp/opencode/exp02-tiny/checkpoints/m50_best\",\n    \"selection_metric\": \"val_task_metric\"\n  },\n  \"argmin_eval_loss\": {\n    \"step\": 3,\n    \"epoch\": 1.0,\n    \"train_loss\": 6.404263019561768,\n    \"eval_loss\": 6.391980964906754,\n    \"val_task_metric\": 0.0,\n    \"val_exact_match_rate\": 0.0,\n    \"val_schema_valid_rate\": 0.0,\n    \"val_categoria_macro_f1\": 0.0,\n    \"val_n\": 12,\n    \"eval_wall_time_sec\": 1.178,\n    \"lr\": 5.000000000000002e-05\n  },\n  \"optimizer_actual\": \"adamw_torch_fused\",\n  \"masking_assertion_passed\": true,\n  \"wall_time_sec\": 6.62,\n  \"history_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/train_m50_history.json\"\n}\n",
+      "stderr": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n"
+    },
+    {
+      "step": "r4_m100_train_d100",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/04_train_curve.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml --split d100 --tag m100",
+      "exit_code": 0,
+      "duration_sec": 33.27,
+      "stdout": "MASKING_ASSERTION_SAMPLE0 {\"passed\": true, \"prompt_tokens\": 263, \"assistant_tokens\": 54, \"prompt_all_minus_100\": true, \"example_id\": \"exp02-u1616\", \"unmasked_target_text\": \"{\\\"severidad\\\": \\\"critica\\\", \\\"requiere_escalamiento\\\": true, \\\"categoria\\\": \\\"almacenamiento\\\", \\\"etiquetas\\\": [\\\"memoria_alta\\\", \\\"replica_retrasada\\\"], \\\"componente\\\": \\\"portal_web\\\"}<|im_end|>\", \"prompt_end_preview\": \"miento de objetos devuelve errores por cuota agotada. Además, el monitoreo muestra consumo alto de memoria y réplica retrasada.<|im_end|>\\n<|im_start|>assistant\\n\"}\n{\n  \"tag\": \"m100\",\n  \"split\": \"d100\",\n  \"rows\": 24,\n  \"steps_per_epoch\": 6,\n  \"total_steps\": 6,\n  \"eval_count\": 2,\n  \"best\": {\n    \"step\": 3,\n    \"epoch\": 0.5,\n    \"train_loss\": 6.413297971089681,\n    \"eval_loss\": 6.388325598932082,\n    \"val_task_metric\": 0.0,\n    \"val_exact_match_rate\": 0.0,\n    \"val_schema_valid_rate\": 0.0,\n    \"val_categoria_macro_f1\": 0.0,\n    \"val_n\": 12,\n    \"eval_wall_time_sec\": 5.409,\n    \"lr\": 0.00015000000000000001,\n    \"checkpoint_dir\": \"/tmp/opencode/exp02-tiny/checkpoints/m100_best\",\n    \"selection_metric\": \"val_task_metric\"\n  },\n  \"argmin_eval_loss\": {\n    \"step\": 6,\n    \"epoch\": 1.0,\n    \"train_loss\": 6.404975811640422,\n    \"eval_loss\": 6.383395139632687,\n    \"val_task_metric\": 0.0,\n    \"val_exact_match_rate\": 0.0,\n    \"val_schema_valid_rate\": 0.0,\n    \"val_categoria_macro_f1\": 0.0,\n    \"val_n\": 12,\n    \"eval_wall_time_sec\": 3.248,\n    \"lr\": 1.339745962155613e-05\n  },\n  \"optimizer_actual\": \"adamw_torch_fused\",\n  \"masking_assertion_passed\": true,\n  \"wall_time_sec\": 28.341,\n  \"history_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/train_m100_history.json\"\n}\n",
+      "stderr": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n"
+    },
+    {
+      "step": "r6_m25_eval",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_eval_model.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml --tag m25 --adapter /tmp/opencode/exp02-tiny/checkpoints/m25_best",
+      "exit_code": 0,
+      "duration_sec": 13.094,
+      "stdout": "{\n  \"tag\": \"m25\",\n  \"model_ref\": \"/tmp/opencode/exp02-tiny/tiny_qwen3\",\n  \"model_resolution\": \"config_model_path\",\n  \"adapter_path\": \"/tmp/opencode/exp02-tiny/checkpoints/m25_best\",\n  \"sets\": {\n    \"val_set\": {\n      \"n\": 12,\n      \"task_metric\": 0.0,\n      \"exact_match_rate\": 0.0,\n      \"schema_valid_rate\": 0.0,\n      \"canary_score\": null,\n      \"eval_loss\": 6.398171603295111\n    },\n    \"train_probe\": {\n      \"n\": 4,\n      \"task_metric\": 0.0,\n      \"exact_match_rate\": 0.0,\n      \"schema_valid_rate\": 0.0,\n      \"canary_score\": null,\n      \"eval_loss\": null\n    },\n    \"canary\": {\n      \"n\": 6,\n      \"task_metric\": null,\n      \"exact_match_rate\": null,\n      \"schema_valid_rate\": null,\n      \"canary_score\": 0.0,\n      \"eval_loss\": null\n    }\n  },\n  \"masking_assertion_passed\": true,\n  \"wall_time_sec\": 7.109,\n  \"summary_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m25_eval_summary.json\"\n}\n",
+      "stderr": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "parsed_output": {
+        "tag": "m25",
+        "model_ref": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+        "model_resolution": "config_model_path",
+        "adapter_path": "/tmp/opencode/exp02-tiny/checkpoints/m25_best",
+        "sets": {
+          "val_set": {
+            "n": 12,
+            "task_metric": 0.0,
+            "exact_match_rate": 0.0,
+            "schema_valid_rate": 0.0,
+            "canary_score": null,
+            "eval_loss": 6.398171603295111
+          },
+          "train_probe": {
+            "n": 4,
+            "task_metric": 0.0,
+            "exact_match_rate": 0.0,
+            "schema_valid_rate": 0.0,
+            "canary_score": null,
+            "eval_loss": null
+          },
+          "canary": {
+            "n": 6,
+            "task_metric": null,
+            "exact_match_rate": null,
+            "schema_valid_rate": null,
+            "canary_score": 0.0,
+            "eval_loss": null
+          }
+        },
+        "masking_assertion_passed": true,
+        "wall_time_sec": 7.109,
+        "summary_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m25_eval_summary.json"
+      }
+    },
+    {
+      "step": "r6_m50_eval",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_eval_model.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml --tag m50 --adapter /tmp/opencode/exp02-tiny/checkpoints/m50_best",
+      "exit_code": 0,
+      "duration_sec": 13.608,
+      "stdout": "{\n  \"tag\": \"m50\",\n  \"model_ref\": \"/tmp/opencode/exp02-tiny/tiny_qwen3\",\n  \"model_resolution\": \"config_model_path\",\n  \"adapter_path\": \"/tmp/opencode/exp02-tiny/checkpoints/m50_best\",\n  \"sets\": {\n    \"val_set\": {\n      \"n\": 12,\n      \"task_metric\": 0.0,\n      \"exact_match_rate\": 0.0,\n      \"schema_valid_rate\": 0.0,\n      \"canary_score\": null,\n      \"eval_loss\": 6.393490994361139\n    },\n    \"train_probe\": {\n      \"n\": 4,\n      \"task_metric\": 0.0,\n      \"exact_match_rate\": 0.0,\n      \"schema_valid_rate\": 0.0,\n      \"canary_score\": null,\n      \"eval_loss\": null\n    },\n    \"canary\": {\n      \"n\": 6,\n      \"task_metric\": null,\n      \"exact_match_rate\": null,\n      \"schema_valid_rate\": null,\n      \"canary_score\": 0.0,\n      \"eval_loss\": null\n    }\n  },\n  \"masking_assertion_passed\": true,\n  \"wall_time_sec\": 7.898,\n  \"summary_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m50_eval_summary.json\"\n}\n",
+      "stderr": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "parsed_output": {
+        "tag": "m50",
+        "model_ref": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+        "model_resolution": "config_model_path",
+        "adapter_path": "/tmp/opencode/exp02-tiny/checkpoints/m50_best",
+        "sets": {
+          "val_set": {
+            "n": 12,
+            "task_metric": 0.0,
+            "exact_match_rate": 0.0,
+            "schema_valid_rate": 0.0,
+            "canary_score": null,
+            "eval_loss": 6.393490994361139
+          },
+          "train_probe": {
+            "n": 4,
+            "task_metric": 0.0,
+            "exact_match_rate": 0.0,
+            "schema_valid_rate": 0.0,
+            "canary_score": null,
+            "eval_loss": null
+          },
+          "canary": {
+            "n": 6,
+            "task_metric": null,
+            "exact_match_rate": null,
+            "schema_valid_rate": null,
+            "canary_score": 0.0,
+            "eval_loss": null
+          }
+        },
+        "masking_assertion_passed": true,
+        "wall_time_sec": 7.898,
+        "summary_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m50_eval_summary.json"
+      }
+    },
+    {
+      "step": "r6_m100_eval",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/02_eval_model.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml --tag m100 --adapter /tmp/opencode/exp02-tiny/checkpoints/m100_best",
+      "exit_code": 0,
+      "duration_sec": 14.499,
+      "stdout": "{\n  \"tag\": \"m100\",\n  \"model_ref\": \"/tmp/opencode/exp02-tiny/tiny_qwen3\",\n  \"model_resolution\": \"config_model_path\",\n  \"adapter_path\": \"/tmp/opencode/exp02-tiny/checkpoints/m100_best\",\n  \"sets\": {\n    \"val_set\": {\n      \"n\": 12,\n      \"task_metric\": 0.0,\n      \"exact_match_rate\": 0.0,\n      \"schema_valid_rate\": 0.0,\n      \"canary_score\": null,\n      \"eval_loss\": 6.388325598932082\n    },\n    \"train_probe\": {\n      \"n\": 4,\n      \"task_metric\": 0.0,\n      \"exact_match_rate\": 0.0,\n      \"schema_valid_rate\": 0.0,\n      \"canary_score\": null,\n      \"eval_loss\": null\n    },\n    \"canary\": {\n      \"n\": 6,\n      \"task_metric\": null,\n      \"exact_match_rate\": null,\n      \"schema_valid_rate\": null,\n      \"canary_score\": 0.0,\n      \"eval_loss\": null\n    }\n  },\n  \"masking_assertion_passed\": true,\n  \"wall_time_sec\": 8.102,\n  \"summary_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m100_eval_summary.json\"\n}\n",
+      "stderr": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n",
+      "parsed_output": {
+        "tag": "m100",
+        "model_ref": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+        "model_resolution": "config_model_path",
+        "adapter_path": "/tmp/opencode/exp02-tiny/checkpoints/m100_best",
+        "sets": {
+          "val_set": {
+            "n": 12,
+            "task_metric": 0.0,
+            "exact_match_rate": 0.0,
+            "schema_valid_rate": 0.0,
+            "canary_score": null,
+            "eval_loss": 6.388325598932082
+          },
+          "train_probe": {
+            "n": 4,
+            "task_metric": 0.0,
+            "exact_match_rate": 0.0,
+            "schema_valid_rate": 0.0,
+            "canary_score": null,
+            "eval_loss": null
+          },
+          "canary": {
+            "n": 6,
+            "task_metric": null,
+            "exact_match_rate": null,
+            "schema_valid_rate": null,
+            "canary_score": 0.0,
+            "eval_loss": null
+          }
+        },
+        "masking_assertion_passed": true,
+        "wall_time_sec": 8.102,
+        "summary_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/m100_eval_summary.json"
+      }
+    },
+    {
+      "step": "r7_loss_audit_m100",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/05_audit_per_example_loss.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml --adapter /tmp/opencode/exp02-tiny/checkpoints/m100_best",
+      "exit_code": 0,
+      "duration_sec": 12.027,
+      "stdout": "MASKING_ASSERTION_SAMPLE0 {\"passed\": true, \"prompt_tokens\": 263, \"assistant_tokens\": 54, \"prompt_all_minus_100\": true, \"example_id\": \"exp02-u1616\", \"unmasked_target_text\": \"{\\\"severidad\\\": \\\"critica\\\", \\\"requiere_escalamiento\\\": true, \\\"categoria\\\": \\\"almacenamiento\\\", \\\"etiquetas\\\": [\\\"memoria_alta\\\", \\\"replica_retrasada\\\"], \\\"componente\\\": \\\"portal_web\\\"}<|im_end|>\", \"prompt_end_preview\": \"miento de objetos devuelve errores por cuota agotada. Además, el monitoreo muestra consumo alto de memoria y réplica retrasada.<|im_end|>\\n<|im_start|>assistant\\n\"}\n{\n  \"rows_audited\": 36,\n  \"all_prompt_minus_100\": true,\n  \"overall_mean_normalized_loss\": 6.399364,\n  \"top30_mean_normalized_loss\": 6.403535,\n  \"top30_noise_overlap_count\": 3,\n  \"top30_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/top30_high_loss.md\",\n  \"summary_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/evals/loss_audit_summary.json\",\n  \"wall_time_sec\": 6.879\n}\n",
+      "stderr": "/tmp/opencode/staging-venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.\n  warnings.warn(\n"
+    },
+    {
+      "step": "r8_analyze_report",
+      "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+      "command": "/tmp/opencode/staging-venv/bin/python src/06_analyze_and_plot.py --config /home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/config_dryrun.yaml",
+      "exit_code": 0,
+      "duration_sec": 8.154,
+      "stdout": "{\n  \"dry_run\": true,\n  \"models\": {\n    \"M0\": {\n      \"eval_loss\": 6.4042067989226314,\n      \"val_task_metric\": 0.0,\n      \"train_probe_task_metric\": 0.0,\n      \"canary_score\": 0.0\n    },\n    \"M25\": {\n      \"eval_loss\": 6.398171603295111,\n      \"val_task_metric\": 0.0,\n      \"train_probe_task_metric\": 0.0,\n      \"canary_score\": 0.0\n    },\n    \"M50\": {\n      \"eval_loss\": 6.393490994361139,\n      \"val_task_metric\": 0.0,\n      \"train_probe_task_metric\": 0.0,\n      \"canary_score\": 0.0\n    },\n    \"M100\": {\n      \"eval_loss\": 6.388325598932082,\n      \"val_task_metric\": 0.0,\n      \"train_probe_task_metric\": 0.0,\n      \"canary_score\": 0.0\n    }\n  },\n  \"slope_100_50_pp\": 0.0,\n  \"delta_gen_pp\": {\n    \"M0\": 0.0,\n    \"M25\": 0.0,\n    \"M50\": 0.0,\n    \"M100\": 0.0\n  },\n  \"diagnosis\": \"Límite de Capacidad (Alto Sesgo)\",\n  \"checkpoint_selection_asserted\": true,\n  \"failures_total\": 12,\n  \"top30_noise_overlap_fraction\": 0.1,\n  \"metrics_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/metrics.json\",\n  \"report_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/diagnostic_report.md\",\n  \"plot_file\": \"/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/learning_curve.png\"\n}\n",
+      "stderr": "",
+      "parsed_output": {
+        "dry_run": true,
+        "models": {
+          "M0": {
+            "eval_loss": 6.4042067989226314,
+            "val_task_metric": 0.0,
+            "train_probe_task_metric": 0.0,
+            "canary_score": 0.0
+          },
+          "M25": {
+            "eval_loss": 6.398171603295111,
+            "val_task_metric": 0.0,
+            "train_probe_task_metric": 0.0,
+            "canary_score": 0.0
+          },
+          "M50": {
+            "eval_loss": 6.393490994361139,
+            "val_task_metric": 0.0,
+            "train_probe_task_metric": 0.0,
+            "canary_score": 0.0
+          },
+          "M100": {
+            "eval_loss": 6.388325598932082,
+            "val_task_metric": 0.0,
+            "train_probe_task_metric": 0.0,
+            "canary_score": 0.0
+          }
+        },
+        "slope_100_50_pp": 0.0,
+        "delta_gen_pp": {
+          "M0": 0.0,
+          "M25": 0.0,
+          "M50": 0.0,
+          "M100": 0.0
+        },
+        "diagnosis": "Límite de Capacidad (Alto Sesgo)",
+        "checkpoint_selection_asserted": true,
+        "failures_total": 12,
+        "top30_noise_overlap_fraction": 0.1,
+        "metrics_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/metrics.json",
+        "report_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/diagnostic_report.md",
+        "plot_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/outputs/learning_curve.png"
+      }
+    }
+  ],
+  "checks": {
+    "all_commands_exit_zero": true,
+    "unit_tests_ok": true,
+    "unit_tests_count": 3,
+    "training_masking_assertions": {
+      "m25": {
+        "sample0_prompt_all_minus_100": true,
+        "sample0_prompt_tokens": 263,
+        "sample0_assistant_tokens": 54,
+        "first_batch_assertion_passed": true
+      },
+      "m50": {
+        "sample0_prompt_all_minus_100": true,
+        "sample0_prompt_tokens": 263,
+        "sample0_assistant_tokens": 54,
+        "first_batch_assertion_passed": true
+      },
+      "m100": {
+        "sample0_prompt_all_minus_100": true,
+        "sample0_prompt_tokens": 263,
+        "sample0_assistant_tokens": 54,
+        "first_batch_assertion_passed": true
+      }
+    },
+    "training_steps": {
+      "m25": {
+        "split": "d25",
+        "rows": 8,
+        "steps_per_epoch": 2,
+        "total_steps": 2,
+        "eval_count": 2,
+        "optimizer_actual": "adamw_torch_fused",
+        "checkpoint_selection_metric": "val_task_metric",
+        "best_step": 1,
+        "best_val_task_metric": 0.0,
+        "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m25_best"
+      },
+      "m50": {
+        "split": "d50",
+        "rows": 12,
+        "steps_per_epoch": 3,
+        "total_steps": 3,
+        "eval_count": 2,
+        "optimizer_actual": "adamw_torch_fused",
+        "checkpoint_selection_metric": "val_task_metric",
+        "best_step": 2,
+        "best_val_task_metric": 0.0,
+        "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m50_best"
+      },
+      "m100": {
+        "split": "d100",
+        "rows": 24,
+        "steps_per_epoch": 6,
+        "total_steps": 6,
+        "eval_count": 2,
+        "optimizer_actual": "adamw_torch_fused",
+        "checkpoint_selection_metric": "val_task_metric",
+        "best_step": 3,
+        "best_val_task_metric": 0.0,
+        "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m100_best"
+      }
+    },
+    "greedy_eval_decoding": {
+      "m0": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "num_beams": 1,
+        "eval_batch_size": 16,
+        "max_new_tokens": 64,
+        "left_padding": true
+      },
+      "m25": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "num_beams": 1,
+        "eval_batch_size": 16,
+        "max_new_tokens": 64,
+        "left_padding": true
+      },
+      "m50": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "num_beams": 1,
+        "eval_batch_size": 16,
+        "max_new_tokens": 64,
+        "left_padding": true
+      },
+      "m100": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "num_beams": 1,
+        "eval_batch_size": 16,
+        "max_new_tokens": 64,
+        "left_padding": true
+      }
+    },
+    "eval_metrics": {
+      "m0": {
+        "val_set": {
+          "n": 12,
+          "task_metric": 0.0,
+          "exact_match_rate": 0.0,
+          "schema_valid_rate": 0.0,
+          "canary_score": null,
+          "eval_loss": 6.4042067989226314
+        },
+        "train_probe": {
+          "n": 4,
+          "task_metric": 0.0,
+          "exact_match_rate": 0.0,
+          "schema_valid_rate": 0.0,
+          "canary_score": null,
+          "eval_loss": null
+        },
+        "canary": {
+          "n": 6,
+          "task_metric": null,
+          "exact_match_rate": null,
+          "schema_valid_rate": null,
+          "canary_score": 0.0,
+          "eval_loss": null
+        }
+      },
+      "m25": {
+        "val_set": {
+          "n": 12,
+          "task_metric": 0.0,
+          "exact_match_rate": 0.0,
+          "schema_valid_rate": 0.0,
+          "canary_score": null,
+          "eval_loss": 6.398171603295111
+        },
+        "train_probe": {
+          "n": 4,
+          "task_metric": 0.0,
+          "exact_match_rate": 0.0,
+          "schema_valid_rate": 0.0,
+          "canary_score": null,
+          "eval_loss": null
+        },
+        "canary": {
+          "n": 6,
+          "task_metric": null,
+          "exact_match_rate": null,
+          "schema_valid_rate": null,
+          "canary_score": 0.0,
+          "eval_loss": null
+        }
+      },
+      "m50": {
+        "val_set": {
+          "n": 12,
+          "task_metric": 0.0,
+          "exact_match_rate": 0.0,
+          "schema_valid_rate": 0.0,
+          "canary_score": null,
+          "eval_loss": 6.393490994361139
+        },
+        "train_probe": {
+          "n": 4,
+          "task_metric": 0.0,
+          "exact_match_rate": 0.0,
+          "schema_valid_rate": 0.0,
+          "canary_score": null,
+          "eval_loss": null
+        },
+        "canary": {
+          "n": 6,
+          "task_metric": null,
+          "exact_match_rate": null,
+          "schema_valid_rate": null,
+          "canary_score": 0.0,
+          "eval_loss": null
+        }
+      },
+      "m100": {
+        "val_set": {
+          "n": 12,
+          "task_metric": 0.0,
+          "exact_match_rate": 0.0,
+          "schema_valid_rate": 0.0,
+          "canary_score": null,
+          "eval_loss": 6.388325598932082
+        },
+        "train_probe": {
+          "n": 4,
+          "task_metric": 0.0,
+          "exact_match_rate": 0.0,
+          "schema_valid_rate": 0.0,
+          "canary_score": null,
+          "eval_loss": null
+        },
+        "canary": {
+          "n": 6,
+          "task_metric": null,
+          "exact_match_rate": null,
+          "schema_valid_rate": null,
+          "canary_score": 0.0,
+          "eval_loss": null
+        }
+      }
+    },
+    "eval_masking_assertions": {
+      "m0": true,
+      "m25": true,
+      "m50": true,
+      "m100": true
+    },
+    "loss_audit": {
+      "rows_audited": 36,
+      "all_prompt_minus_100": true,
+      "examples_checked": 36,
+      "overall_mean_normalized_loss": 6.399364447374018,
+      "top30_mean_normalized_loss": 6.403535493062861,
+      "top30_rows_in_markdown": 30,
+      "top30_file_exists": true
+    },
+    "report_artifacts": {
+      "metrics_json_exists": true,
+      "metrics_required_keys_present": true,
+      "failures_10_sections": 10,
+      "failures_10_exactly_10": true,
+      "canary_comparison_exists": true,
+      "diagnostic_report_exists": true,
+      "learning_curve_png_bytes": 132129,
+      "diagnosis_primary": "Límite de Capacidad (Alto Sesgo)",
+      "checkpoint_selection_assertion_passed": true,
+      "slope_100_50_pp": 0.0
+    },
+    "weights_isolation": {
+      "no_weight_files_in_results": true,
+      "weight_files_found_in_results": [],
+      "checkpoint_files_in_tmp_scratch": [
+        "m100_best/README.md",
+        "m100_best/adapter_config.json",
+        "m100_best/adapter_model.safetensors",
+        "m25_best/README.md",
+        "m25_best/adapter_config.json",
+        "m25_best/adapter_model.safetensors",
+        "m50_best/README.md",
+        "m50_best/adapter_config.json",
+        "m50_best/adapter_model.safetensors"
+      ]
+    },
+    "fixture_data_counts": {
+      "val_set": 12,
+      "d25": 8,
+      "d50": 12,
+      "d100": 24,
+      "train_probe": 4,
+      "canary_set": 6
+    },
+    "real_split_prep": {
+      "manifest_exists": true,
+      "data_audit_exists": true,
+      "assertions_passed": 20,
+      "observed": {
+        "raw_rows": 2600,
+        "raw_sha256": "225dd7c8c1ed1a7358c6213fed993b65e51205a21fcc7ee7af59ab393512b2c5",
+        "exact_duplicate_dropped": 400,
+        "near_duplicate_dropped": 200,
+        "deduped_rows": 2000,
+        "split_rows": {
+          "val_set": 400,
+          "d25": 400,
+          "d50": 800,
+          "d100": 1600,
+          "train_probe": 200,
+          "sanity_64": 64
+        },
+        "split_sha256": {
+          "val_set": "6ebe2c668fff642e2a3447f8edaec4fbd1b81712176ce3f3a358596578bbaf57",
+          "d25": "21536d6d102394a2465f9d4e2e06c8ec8e7608859c7540e07b77b49ff8f0cd93",
+          "d50": "5f813a8b0a8ab9c7ed7566e3b311ddfa064e5dea2d5b9140cd244abac4ccb218",
+          "d100": "714979a01f6e9358f187a07d1213763a1522876012b0947aec0e53dc0ea0fe2c",
+          "train_probe": "5f23171856e5b48cbb2fc558e81ebd547d618b0b7808f6b361837e0d4d338777",
+          "sanity_64": "f11e7984951cc1d23d55c581d7e3cf32f0c3bc2da91fe314f342443226f41cb1"
+        },
+        "canary_rows": 40,
+        "canary_sha256": "8da886fcbb95d8b062b1a6e0c58ad2c27f0e23a71025c4220624504c09b89db3",
+        "assertions_total": 20,
+        "assertions_all_passed": true,
+        "gate1_top_prefix_share": {
+          "val_set": 0.055,
+          "d25": 0.0425,
+          "d50": 0.035,
+          "d100": 0.040625,
+          "train_probe": 0.05,
+          "sanity_64": 0.046875
+        },
+        "max_val_d100_jaccard": 0.5205479452054794,
+        "label_noise": {
+          "definition": "Controlled label corruption baked into raw synthetic corpus (categoria/severidad/componente/etiquetas/escalamiento), selected 25 rows per category (200/2000 = 10.0% of deduplicated corpus). val_set and sanity_64 are drawn exclusively from clean rows.",
+          "raw": {
+            "rows": 2600,
+            "noisy_rows": 251,
+            "noise_fraction": 0.09653846153846155
+          },
+          "deduped": {
+            "rows": 2000,
+            "noisy_rows": 200,
+            "noise_fraction": 0.1
+          },
+          "per_split": {
+            "val_set": {
+              "rows": 400,
+              "noisy_rows": 0,
+              "noise_fraction": 0.0
+            },
+            "d25": {
+              "rows": 400,
+              "noisy_rows": 51,
+              "noise_fraction": 0.1275
+            },
+            "d50": {
+              "rows": 800,
+              "noisy_rows": 104,
+              "noise_fraction": 0.13
+            },
+            "d100": {
+              "rows": 1600,
+              "noisy_rows": 200,
+              "noise_fraction": 0.125
+            },
+            "train_probe": {
+              "rows": 200,
+              "noisy_rows": 28,
+              "noise_fraction": 0.14
+            },
+            "sanity_64": {
+              "rows": 64,
+              "noisy_rows": 0,
+              "noise_fraction": 0.0
+            }
+          }
+        }
+      }
+    },
+    "memory_log_records": 22,
+    "left_padding_and_greedy_determinism": {
+      "same_batch16_vs_batch1": true,
+      "same_across_two_runs": true,
+      "num_prompts": 4,
+      "prompt_char_lengths": [
+        705,
+        731,
+        731,
+        758
+      ],
+      "max_new_tokens": 16,
+      "decoding": {
+        "do_sample": false,
+        "temperature": 0.0,
+        "padding_side": "left",
+        "attention_mask_passed": true
+      }
+    }
+  },
+  "staging_data_prep": {
+    "command": "/tmp/opencode/staging-venv/bin/python src/01_prepare_splits.py --config config.yaml",
+    "cwd": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido",
+    "exit_code": 0,
+    "observed": {
+      "raw_rows": 2600,
+      "raw_sha256": "225dd7c8c1ed1a7358c6213fed993b65e51205a21fcc7ee7af59ab393512b2c5",
+      "exact_duplicate_dropped": 400,
+      "near_duplicate_dropped": 200,
+      "deduped_rows": 2000,
+      "split_rows": {
+        "val_set": 400,
+        "d25": 400,
+        "d50": 800,
+        "d100": 1600,
+        "train_probe": 200,
+        "sanity_64": 64
+      },
+      "split_sha256": {
+        "val_set": "6ebe2c668fff642e2a3447f8edaec4fbd1b81712176ce3f3a358596578bbaf57",
+        "d25": "21536d6d102394a2465f9d4e2e06c8ec8e7608859c7540e07b77b49ff8f0cd93",
+        "d50": "5f813a8b0a8ab9c7ed7566e3b311ddfa064e5dea2d5b9140cd244abac4ccb218",
+        "d100": "714979a01f6e9358f187a07d1213763a1522876012b0947aec0e53dc0ea0fe2c",
+        "train_probe": "5f23171856e5b48cbb2fc558e81ebd547d618b0b7808f6b361837e0d4d338777",
+        "sanity_64": "f11e7984951cc1d23d55c581d7e3cf32f0c3bc2da91fe314f342443226f41cb1"
+      },
+      "canary_rows": 40,
+      "canary_sha256": "8da886fcbb95d8b062b1a6e0c58ad2c27f0e23a71025c4220624504c09b89db3",
+      "assertions_total": 20,
+      "assertions_all_passed": true,
+      "gate1_top_prefix_share": {
+        "val_set": 0.055,
+        "d25": 0.0425,
+        "d50": 0.035,
+        "d100": 0.040625,
+        "train_probe": 0.05,
+        "sanity_64": 0.046875
+      },
+      "max_val_d100_jaccard": 0.5205479452054794,
+      "label_noise": {
+        "definition": "Controlled label corruption baked into raw synthetic corpus (categoria/severidad/componente/etiquetas/escalamiento), selected 25 rows per category (200/2000 = 10.0% of deduplicated corpus). val_set and sanity_64 are drawn exclusively from clean rows.",
+        "raw": {
+          "rows": 2600,
+          "noisy_rows": 251,
+          "noise_fraction": 0.09653846153846155
+        },
+        "deduped": {
+          "rows": 2000,
+          "noisy_rows": 200,
+          "noise_fraction": 0.1
+        },
+        "per_split": {
+          "val_set": {
+            "rows": 400,
+            "noisy_rows": 0,
+            "noise_fraction": 0.0
+          },
+          "d25": {
+            "rows": 400,
+            "noisy_rows": 51,
+            "noise_fraction": 0.1275
+          },
+          "d50": {
+            "rows": 800,
+            "noisy_rows": 104,
+            "noise_fraction": 0.13
+          },
+          "d100": {
+            "rows": 1600,
+            "noisy_rows": 200,
+            "noise_fraction": 0.125
+          },
+          "train_probe": {
+            "rows": 200,
+            "noisy_rows": 28,
+            "noise_fraction": 0.14
+          },
+          "sanity_64": {
+            "rows": 64,
+            "noisy_rows": 0,
+            "noise_fraction": 0.0
+          }
+        }
+      }
+    },
+    "manifest_file": "data/splits/split_manifest.json",
+    "audit_file": "results/data_audit.json"
+  }
+}

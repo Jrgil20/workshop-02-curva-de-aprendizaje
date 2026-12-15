@@ -278,12 +278,20 @@ def load_base_model_and_tokenizer(
     local_only = bool(cfg.get("model", {}).get("local_files_only", True))
     tokenizer = load_tokenizer(cfg, model_ref)
     dtype = model_dtype(cfg)
-    model = AutoModelForCausalLM.from_pretrained(
-        model_ref,
-        torch_dtype=dtype,
-        local_files_only=local_only,
-        trust_remote_code=False,
-    )
+    try:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_ref,
+            dtype=dtype,
+            local_files_only=local_only,
+            trust_remote_code=False,
+        )
+    except TypeError:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_ref,
+            torch_dtype=dtype,
+            local_files_only=local_only,
+            trust_remote_code=False,
+        )
     device = get_device()
     model.to(device)
     if for_training:
@@ -560,21 +568,23 @@ def greedy_generate(
             input_len = enc["input_ids"].shape[1]
             input_ids = enc["input_ids"].to(device)
             attention_mask = enc["attention_mask"].to(device)
+            do_sample = bool(gen_cfg.get("do_sample", False))
             gen_kwargs = dict(
                 input_ids=input_ids,
                 attention_mask=attention_mask,
                 max_new_tokens=max_new_tokens,
-                do_sample=bool(gen_cfg.get("do_sample", False)),
+                do_sample=do_sample,
                 num_beams=int(gen_cfg.get("num_beams", 1)),
-                top_p=float(gen_cfg.get("top_p", 1.0)),
-                temperature=float(gen_cfg.get("temperature", 0.0)),
                 repetition_penalty=float(gen_cfg.get("repetition_penalty", 1.0)),
                 pad_token_id=pad_id,
                 eos_token_id=eos_primary,
                 use_cache=True,
             )
-            # Transformers warns when temperature != 1.0 with do_sample=False;
-            # greedy decoding is deterministic and temperature is logged as 0.0.
+            if do_sample:
+                # Only sampling mode uses temperature/top_p; greedy (temperature=0)
+                # is implemented deterministically with do_sample=False.
+                gen_kwargs["temperature"] = float(gen_cfg.get("temperature", 1.0)) or 1.0
+                gen_kwargs["top_p"] = float(gen_cfg.get("top_p", 1.0))
             try:
                 output = model.generate(**gen_kwargs)
             except Exception:
@@ -1001,7 +1011,7 @@ def per_example_losses(
                         "normalized_loss": normalized,
                         "loss_sum": total,
                         "assistant_tokens": cnt,
-                        "prompt_tokens": plen,
+                        "prompt_tokens": int(prompt_lengths[i]),
                         "prompt_all_minus_100": True,
                         "meta_noise_injected": bool(
                             row.get("meta", {}).get("noise_injected", False)

@@ -1,0 +1,195 @@
+{
+  "experiment": "EXP-02",
+  "tag": "m50",
+  "split": "d50",
+  "split_file": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-02-curva-de-aprendizaje-25-50-100-y-auditoria-de-ruido/results/dry_run/data/splits/d50.jsonl",
+  "split_rows": 12,
+  "generated_at_utc": "2026-12-15T15:05:24.416994+00:00",
+  "model": {
+    "model_ref": "/tmp/opencode/exp02-tiny/tiny_qwen3",
+    "model_resolution": "config_model_path",
+    "model_id": "tiny-qwen3-dryrun-local",
+    "dtype": "float32",
+    "device": "cpu",
+    "enable_thinking": false
+  },
+  "lora_stats": {
+    "trainable_params": 32768,
+    "total_params": 183680,
+    "trainable_fraction": 0.178397212543554,
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": "all-linear",
+      "bias": "none"
+    },
+    "gradient_checkpointing": true
+  },
+  "training_config": {
+    "seed": 42,
+    "epochs": 1,
+    "micro_batch_size": 2,
+    "grad_accum": 2,
+    "effective_batch_size": 4,
+    "max_seq_len": 1024,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "warmup_steps": 0,
+    "scheduler": "cosine",
+    "optimizer_requested": "adamw_torch_fused",
+    "optimizer_actual": "adamw_torch_fused",
+    "gradient_checkpointing": true,
+    "eval_every_epochs": 0.5,
+    "eval_batch_size": 16,
+    "max_new_tokens": 64,
+    "checkpoint_selection_metric": "val_task_metric"
+  },
+  "steps_per_epoch": 3,
+  "total_steps": 3,
+  "num_batches_per_epoch": 6,
+  "warmup_steps": 0,
+  "optimizer_actual": "adamw_torch_fused",
+  "drop_last": true,
+  "eval_steps": [
+    2,
+    3
+  ],
+  "checkpoint_selection_metric": "val_task_metric",
+  "checkpoint_selection_assertion_passed": true,
+  "masking_assertion": {
+    "passed": true,
+    "prompt_tokens": 263,
+    "assistant_tokens": 54,
+    "prompt_all_minus_100": true,
+    "example_id": "exp02-u1616",
+    "unmasked_target_text": "{\"severidad\": \"critica\", \"requiere_escalamiento\": true, \"categoria\": \"almacenamiento\", \"etiquetas\": [\"memoria_alta\", \"replica_retrasada\"], \"componente\": \"portal_web\"}<|im_end|>",
+    "prompt_end_preview": "miento de objetos devuelve errores por cuota agotada. Además, el monitoreo muestra consumo alto de memoria y réplica retrasada.<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "first_batch_masking_assertion": {
+    "passed": true,
+    "batch_size": 2,
+    "prompt_tokens": [
+      245,
+      263
+    ],
+    "assistant_tokens": [
+      52,
+      54
+    ],
+    "sample0_prompt_all_minus_100": true
+  },
+  "step_history": [
+    {
+      "step": 1,
+      "epoch": 0.3333333333333333,
+      "train_loss": 6.416505575180054,
+      "lr": 0.0002
+    },
+    {
+      "step": 2,
+      "epoch": 0.6666666666666666,
+      "train_loss": 6.410430669784546,
+      "lr": 0.00015000000000000001
+    },
+    {
+      "step": 3,
+      "epoch": 1.0,
+      "train_loss": 6.404263019561768,
+      "lr": 5.000000000000002e-05
+    }
+  ],
+  "eval_history": [
+    {
+      "step": 2,
+      "epoch": 0.6667,
+      "train_loss": 6.4134681224823,
+      "eval_loss": 6.393490994361139,
+      "val_task_metric": 0.0,
+      "val_exact_match_rate": 0.0,
+      "val_schema_valid_rate": 0.0,
+      "val_categoria_macro_f1": 0.0,
+      "val_n": 12,
+      "eval_wall_time_sec": 1.251,
+      "lr": 0.00015000000000000001
+    },
+    {
+      "step": 3,
+      "epoch": 1.0,
+      "train_loss": 6.404263019561768,
+      "eval_loss": 6.391980964906754,
+      "val_task_metric": 0.0,
+      "val_exact_match_rate": 0.0,
+      "val_schema_valid_rate": 0.0,
+      "val_categoria_macro_f1": 0.0,
+      "val_n": 12,
+      "eval_wall_time_sec": 1.178,
+      "lr": 5.000000000000002e-05
+    }
+  ],
+  "time_series": [
+    {
+      "step": 2,
+      "epoch": 0.6667,
+      "train_loss": 6.4134681224823,
+      "eval_loss": 6.393490994361139,
+      "val_task_metric": 0.0,
+      "val_exact_match_rate": 0.0,
+      "val_schema_valid_rate": 0.0,
+      "val_categoria_macro_f1": 0.0,
+      "val_n": 12,
+      "eval_wall_time_sec": 1.251,
+      "lr": 0.00015000000000000001
+    },
+    {
+      "step": 3,
+      "epoch": 1.0,
+      "train_loss": 6.404263019561768,
+      "eval_loss": 6.391980964906754,
+      "val_task_metric": 0.0,
+      "val_exact_match_rate": 0.0,
+      "val_schema_valid_rate": 0.0,
+      "val_categoria_macro_f1": 0.0,
+      "val_n": 12,
+      "eval_wall_time_sec": 1.178,
+      "lr": 5.000000000000002e-05
+    }
+  ],
+  "best": {
+    "step": 2,
+    "epoch": 0.6667,
+    "train_loss": 6.4134681224823,
+    "eval_loss": 6.393490994361139,
+    "val_task_metric": 0.0,
+    "val_exact_match_rate": 0.0,
+    "val_schema_valid_rate": 0.0,
+    "val_categoria_macro_f1": 0.0,
+    "val_n": 12,
+    "eval_wall_time_sec": 1.251,
+    "lr": 0.00015000000000000001,
+    "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m50_best",
+    "selection_metric": "val_task_metric"
+  },
+  "argmin_eval_loss": {
+    "step": 3,
+    "epoch": 1.0,
+    "train_loss": 6.404263019561768,
+    "eval_loss": 6.391980964906754,
+    "val_task_metric": 0.0,
+    "val_exact_match_rate": 0.0,
+    "val_schema_valid_rate": 0.0,
+    "val_categoria_macro_f1": 0.0,
+    "val_n": 12,
+    "eval_wall_time_sec": 1.178,
+    "lr": 5.000000000000002e-05
+  },
+  "best_selected_by_val_metric_not_loss": true,
+  "best_delta_vs_argmin_loss_step": -1,
+  "checkpoint_dir": "/tmp/opencode/exp02-tiny/checkpoints/m50_best",
+  "wall_time_sec": 6.619658470153809,
+  "peak_cuda_allocated_gib": 0.0,
+  "peak_cuda_reserved_gib": 0.0,
+  "peak_rss_gib": 0.5419,
+  "device": "cpu"
+}

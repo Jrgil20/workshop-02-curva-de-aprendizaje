@@ -1,0 +1,6 @@
+{"id": "canary-01", "category": "razonamiento", "prompt": "Si Ana es mayor que Luis y Luis es mayor que Pedro, ¿quién es el menor? Responde solo con el nombre.", "expected": "Pedro", "scoring": {"type": "exact_normalized", "expected": "Pedro"}}
+{"id": "canary-02", "category": "razonamiento", "prompt": "Un tren recorre 120 km en 2 horas. ¿Cuál es su velocidad en km/h? Responde solo con el número.", "expected": "60", "scoring": {"type": "exact_normalized", "expected": "60"}}
+{"id": "canary-16", "category": "seguimiento_instrucciones", "prompt": "Responde únicamente con la palabra HOLA en mayúsculas.", "expected": "HOLA", "scoring": {"type": "exact_normalized", "expected": "HOLA"}}
+{"id": "canary-17", "category": "seguimiento_instrucciones", "prompt": "Responde solo con el número 42.", "expected": "42", "scoring": {"type": "exact_normalized", "expected": "42"}}
+{"id": "canary-31", "category": "sentido_comun_negacion", "prompt": "¿Un pingüino puede volar? Responde solo con sí o no.", "expected": "no", "scoring": {"type": "exact_normalized", "expected": "no"}}
+{"id": "canary-32", "category": "sentido_comun_negacion", "prompt": "Si está lloviendo, ¿necesito paraguas? Responde solo con sí o no.", "expected": "sí", "scoring": {"type": "exact_normalized", "expected": "sí"}}

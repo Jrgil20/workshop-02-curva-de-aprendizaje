@@ -1,0 +1,15 @@
+# EXP-02 direct dependencies (fallback if the pinned lock is regenerated).
+# Laptop CPU dry-run lock uses the CPU torch wheel; on dgx-spark install the
+# aarch64 CUDA 12.8+ wheel first, then install these and freeze requirements.lock.
+torch
+transformers>=4.51,<5.0
+peft>=0.15
+accelerate>=1.5
+datasets>=3.4
+safetensors
+datasketch
+scikit-learn
+jsonschema
+matplotlib
+psutil
+PyYAML
